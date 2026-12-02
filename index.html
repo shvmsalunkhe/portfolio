@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shivam Salunkhe Portfolio</title>
+<meta name="description" content="Engineering portfolio of Shivam Salunkhe: precision measuring machines, EV refrigeration, robotics and transmission design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* Layout: engineering drawing sheets. Each project is a sheet with a title block; a focus filter picks the set for an application. */
+:root{
+  --bg:#e9ecea; --sheet:#f6f8f6; --ink:#33403f; --muted:#667573; --line:#d3dad7;
+  --accent:#3d7c82; --accent-ink:#f6f8f6; --gap:#a5550b; --gap-bg:#fff4e8;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#171c1d; --sheet:#1e2526; --ink:#cdd6d4; --muted:#8c9997; --line:#2e3837;
+  --accent:#7db3b6; --accent-ink:#171c1d; --gap:#f0a45c; --gap-bg:#2a2017; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#171c1d; --sheet:#1e2526; --ink:#cdd6d4; --muted:#8c9997; --line:#2e3837;
+  --accent:#7db3b6; --accent-ink:#171c1d; --gap:#f0a45c; --gap-bg:#2a2017; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65}
+.wrap{max-width:1080px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:36px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:.01em}
+h1{font-size:clamp(2.4rem,6vw,3.6rem);font-weight:700;line-height:1}
+h2{font-size:1.7rem;font-weight:600}
+h3{font-size:1.45rem;font-weight:600;line-height:1.15}
+.mono{font-family:var(--mono)}
+.label{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header{display:grid;grid-template-columns:1fr auto;gap:20px 32px;align-items:end;border-bottom:1px solid var(--line);padding-bottom:24px}
+header .sub{font-size:1.05rem;color:var(--muted);margin:10px 0 0;max-width:60ch}
+.contact{display:flex;flex-direction:column;gap:4px;font-family:var(--mono);font-size:.82rem;text-align:right}
+@media (max-width:700px){header{grid-template-columns:1fr}.contact{text-align:left}}
+
+.intro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px}
+.intro p{margin:0;max-width:65ch}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:.9rem;margin:0}
+.facts dt{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding-top:3px}
+.facts dd{margin:0}
+@media (max-width:760px){.intro{grid-template-columns:1fr}}
+
+.controls{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-block:12px;z-index:5;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 .85rem var(--body);border:1px solid var(--line);background:var(--sheet);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.toggle{display:flex;gap:8px;align-items:center;font-size:.85rem;color:var(--muted);cursor:pointer}
+.count{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+
+.group{display:flex;flex-direction:column;gap:18px}
+.group-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.group-head p{margin:0;color:var(--muted);font-size:.9rem}
+.sheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,470px),1fr));gap:18px}
+
+.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.sheet-top{padding:18px 20px 14px;display:flex;flex-direction:column;gap:6px}
+.sheet-top .meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.86rem;color:var(--muted)}
+.kind{align-self:flex-start;font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;padding:2px 7px;border:1px solid currentColor;color:var(--muted)}
+.kind.personal{color:var(--accent)}
+.sheet-body{padding:0 20px 16px;display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px 14px;font-size:.92rem;flex:1}
+.sheet-body dt{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding-top:3px}
+.sheet-body dd{margin:0}
+.sheet-body ul{margin:0;padding-left:18px}
+.result{font-weight:500}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:6px;padding:0 20px 16px}
+.shots figure{margin:0;display:flex;flex-direction:column;gap:3px}
+.shots img{width:100%;aspect-ratio:4/3;object-fit:contain;border:1px solid var(--line);border-radius:6px;background:transparent}
+.shots figcaption{font-family:var(--mono);font-size:.64rem;color:var(--muted)}
+/* title block, like the bottom-right of a drawing sheet */
+.tblock{display:grid;grid-template-columns:auto minmax(0,1fr) auto;border-top:1px solid var(--line);font-family:var(--mono);font-size:.74rem}
+.tblock>div{padding:7px 12px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px;min-width:0}
+.tblock>div:last-child{border-right:0}
+.tblock span{font-size:.62rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.tblock b{font-weight:500}
+.gap{display:inline-block;font-family:var(--mono);font-size:.76rem;color:var(--gap);background:var(--gap-bg);border:1px dashed var(--gap);padding:1px 6px;margin-top:2px}
+body.clean .gap,body.clean .gap-only{display:none}
+
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
+.set{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:8px}
+.set ol{margin:0;padding-left:20px;font-size:.9rem}
+.set p{margin:0;font-size:.85rem;color:var(--muted)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 28px;margin:0}
+.skills div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;font-size:.9rem;border-bottom:1px solid var(--line);padding-block:8px}
+footer{font-family:var(--mono);font-size:.78rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+@media (prefers-reduced-motion:no-preference){.sheet{transition:opacity .2s}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="label">Project portfolio · 2019 – 2026</div>
+      <h1>Shivam Salunkhe</h1>
+      <p class="sub">Mechatronics M.Sc. student and mechanical design engineer. Precision machine design, robotics and motion systems.</p>
+    </div>
+    <div class="contact">
+      <span>shvmsalunkhe@gmail.com</span>
+      <a href="https://linkedin.com/in/shvmsalunkhe" target="_blank" rel="noopener">linkedin.com/in/shvmsalunkhe</a>
+      <span>Nordhausen, Germany</span>
+    </div>
+  </header>
+
+  <section class="intro">
+    <p>I am studying M.Sc. Mechatronics at Hochschule Nordhausen after more than two years as a design engineer in India. I designed multi gauging systems and length measuring machines at Octagon Precision and led the design of mobile refrigeration units for electric delivery vehicles at Vaara. Outside work I build robots: a differential swerve drive and a robotic arm concept. This portfolio collects that work with my role, the tools I used and the results.</p>
+    <dl class="facts">
+      <dt>Studying</dt><dd>M.Sc. Mechatronics, Hochschule Nordhausen, 10/2025 – 06/2027 (expected)</dd>
+      <dt>Degree</dt><dd>B.E. Mechanical Engineering, MMCOE Pune, 2019 – 2023</dd>
+      <dt>Available</dt><dd>From 12/2026, 20 h/week (Werkstudent) or Master's thesis</dd>
+      <dt>Languages</dt><dd>English C1 · German B1 (learning) · Hindi, Marathi native</dd>
+    </dl>
+  </section>
+
+  <div class="controls">
+    <div class="chips" id="chips" role="group" aria-label="Filter by focus">
+      <button class="chip" id="f-all" data-f="all" aria-pressed="true">All projects</button>
+      <button class="chip" id="f-met" data-f="metrology" aria-pressed="false">Metrology &amp; quality</button>
+      <button class="chip" id="f-rob" data-f="robotics" aria-pressed="false">Robotics</button>
+      <button class="chip" id="f-cad" data-f="design" aria-pressed="false">Mechanical design / CAD</button>
+      <button class="chip" id="f-aut" data-f="automation" aria-pressed="false">Automation</button>
+      <button class="chip" id="f-val" data-f="validation" aria-pressed="false">Test &amp; validation</button>
+    </div>
+  </div>
+
+  <section class="group" id="g-pro">
+    <div class="group-head"><h2>Professional work</h2><span class="count" data-count="pro"></span></div>
+    <div class="sheets" data-group="pro"></div>
+  </section>
+  <section class="group" id="g-aca">
+    <div class="group-head"><h2>Academic and team projects</h2><span class="count" data-count="aca"></span></div>
+    <div class="sheets" data-group="aca"></div>
+  </section>
+  <section class="group" id="g-per">
+    <div class="group-head"><h2>Personal projects</h2><p>Built in my own time, alongside study and work.</p><span class="count" data-count="per"></span></div>
+    <div class="sheets" data-group="per"></div>
+  </section>
+
+  
+
+  <section class="group">
+    <div class="group-head"><h2>Tools and skills</h2></div>
+    <div class="skills">
+      <div><span class="label">CAD</span><span>SolidWorks, Autodesk Inventor, Solid Edge</span></div>
+      <div><span class="label">Simulation</span><span>Ansys Workbench (FEA)</span></div>
+      <div><span class="label">Engineering</span><span>GD&amp;T, sheet metal, technical drawings, BOM, DFM, motion systems, FDM 3D printing</span></div>
+      <div><span class="label">Mechatronics</span><span>Arduino / microcontrollers, stepper motion control (growing, applied in projects)</span></div>
+    </div>
+  </section>
+
+  <footer>Nordhausen, 28.11.2026 · Projects marked "Personal" were built in my own time.</footer>
+</div>
+
+<script>
+// k: pro | aca | per. tags: metrology, robotics, design, automation, validation. gaps: facts still needed from Shivam.
+const P=[
+ {id:"P-01",k:"pro",title:"Precision measuring machines",org:"Octagon Precision India Pvt. Ltd., Pune",date:"09/2023 – 06/2024",role:"CAD Design Engineer",
+  problem:"Design measuring machines for the 0.01 µm accuracy class, where geometry, materials and tolerancing all limit precision.",
+  did:["Designed multi gauging systems (almost the whole range) and dedicated measuring machines for crankshafts, crankcases, rocker arms, cylinder heads and bearing clearance","Designed standard metrology machines: length measuring machines (LMM), universal length measuring machines (ULM) and a gauge block measuring machine","Integrated pneumatic systems, servo motors and machine components","Produced 2D/3D models and GD&T drawings, researched materials and took part in design reviews"],
+  tools:"Autodesk Inventor, Solid Edge, GD&T",result:"",imgs:[["images/ref-lmm-gold.png","Reference: length measuring machine (LMM Gold)"],["images/ref-dmm-100.png","Reference: diameter measuring machine (DMM 100)"]],tags:["metrology","design"],
+  gaps:["A number: machines or drawings released","Image (with company permission) or a redrawn sketch"]},
+ {id:"P-02",k:"pro",title:"India's first refrigerated storage for EVs",org:"Vaara by Lamiso Tech Pvt. Ltd., Pune",date:"06/2024 – 12/2025",role:"MCAD Engineer, design lead",
+  problem:"Deliver food and beverages by electric two-wheeler with cooling that works: the first refrigerated storage unit for EVs in India had to overcome condensation and inefficient airflow in battery and cargo cooling.",
+  did:["Led design and development of India's first refrigerated storage unit for EVs, focused on sheet metal design","Solved the condensation and airflow problems to improve reliability and cooling performance","Managed the BOM and worked with cross-functional teams on manufacturing improvements and refrigerant compliance"],
+  tools:"SolidWorks (sheet metal), BOM management, DFM",result:"",imgs:[["images/vaara-unit-on-ev.png","Unit mounted on an electric scooter"],["images/vaara-unit-open.png","Insulated cargo box"]],tags:["design","validation"],
+  gaps:["Result numbers: temperature held, units built, weight or cost saved","How you fixed condensation and airflow (one line)","Product photo or render"]},
+ {id:"P-03",k:"pro",title:"Robotics mentoring",org:"MINT Thüringen (freelance), Thuringia",date:"05/2026 – present",role:"Robotics Mentor",
+  problem:"Help students and technology enthusiasts learn robotics by building real systems.",
+  did:["Mentor participants from mechanical construction to programming and problem solving","Guide hands-on Arduino, automation and 3D printing projects"],
+  tools:"Arduino, 3D printing, automation kits",result:"",tags:["robotics","automation"],
+  gaps:["Number of students or sessions","A photo of a student build"]},
+
+ {id:"P-04",k:"aca",title:"Human-electric hybrid vehicle",org:"Team Achilles, SAE NIS Efficycle",date:"02/2021 – 11/2022",role:"Team Captain, 27 members",
+  problem:"Design, build and test a human-electric hybrid vehicle for a national SAE competition.",
+  did:["Led the team through design, manufacturing and testing","Validated the suspension with FEA under varying loads and refined the design from the results","Published the design report with SAE","Won All India Rank 1 and Best CAE Award (SAE NIS Efficycle 2021) and All India Rank 8 (2022)"],
+  tools:"Ansys Workbench (FEA)",result:"All India Rank 1 and Best CAE Award (2021); All India Rank 8 (2022)",imgs:[["images/achilles-vehicle.jpg","Team Achilles vehicle at SAE NIS Efficycle"]],tags:["design","validation","metrology"],
+  gaps:["CAD tool used for the vehicle","FEA numbers: load case, safety factor or weight saved","Photo of the vehicle or the FEA plot"]},
+ {id:"P-08",k:"aca",title:"Industry 4.0 lab: cobot sorting cell",org:"M.Sc. Mechatronics, Hochschule Nordhausen",date:"",role:"Lab project",
+  problem:"Build an automated sorting cell and evaluate it for cycle time, sorting accuracy and traceability.",
+  did:["Set up a UR cobot sorting cell","Compared FDM and SLA printing for lab parts","Worked with industrial VR"],
+  tools:"Universal Robots cobot, FDM, SLA, industrial VR",result:"",imgs:[["images/cobot-cell.jpg","UR cobot cell, Industry 4.0 lab"]],tags:["automation","metrology","validation"],
+  gaps:["Measured cycle time and sorting accuracy","What the FDM vs SLA comparison found","Date (semester)","Photo of the cell"]},
+
+ {id:"P-05",k:"per",title:"Differential swerve drive",org:"Nordhausen Robot Challenge, Feb 2027",date:"2026 – in progress",role:"Sole designer and builder",
+  problem:"Build a competition robot that fits a 250 × 250 × 200 mm envelope and moves in any direction.",
+  did:["Designed the differential swerve modules and printed them in PETG; built and tested a working prototype module","Built a 3-wheeled chassis inside the size envelope","Drive with NEMA 17 steppers and A4988 drivers","Designed, manufactured and tested the drive assembly, with bearing and friction optimisation"],
+  tools:"SolidWorks, PETG FDM printing, NEMA 17 steppers, A4988 drivers",result:"",imgs:[["images/swerve-prototype.jpg","Printed prototype module"],["images/swerve-chassis-top.png","3-module chassis (SolidWorks)"]],tags:["robotics","design","automation"],
+  gaps:["Microcontroller used","Test numbers once running: speed, positioning repeatability","Video link, or a photo of the finished robot"]},
+ {id:"P-06",k:"per",title:"Mechanical Transmission Designer",org:"Personal project, Windows desktop tool",date:"",role:"Sole developer",
+  problem:"Designing a transmission means switching between hand calculations, strength checks and CAD. This tool does all three from a few inputs and hands over an editable solid.",
+  did:["Built a desktop tool that designs and simulates spur, helical, bevel, worm, planetary, cycloidal and harmonic drives from ratio, torque and module","Generates true involute gear geometry, shows it in 3D and runs strength checks, including plastic gear ratings","Exports valid STEP files that open as editable solids in SolidWorks","Tuned for FDM 3D printing: printable cams, bearing seats and steel shafts","Verified by an automated self-test that exports and re-imports every part and assembly","Being rebuilt as a native C# WPF app with a one-click installer"],
+  tools:"HTML/JS, Python and CadQuery, C#/.NET WPF, STEP/B-rep",result:"",imgs:[["images/transmission-planetary.png","Planetary drive in 3D view","#0b0f17"],["images/transmission-gearbox.png","Two-stage gearbox in 3D view","#0b0f17"]],tags:["design"],
+  gaps:[]},
+ {id:"P-07",k:"per",title:"5-DOF robotic arm concept",org:"Personal project",date:"",role:"Concept designer",
+  problem:"Size the joints of a 5-axis arm before building it.",
+  did:["Calculated joint torques","Selected gear ratios from the torque calculations"],
+  tools:"",result:"",tags:["robotics","design"],
+  gaps:["Date","Payload and reach used for the calculation","CAD render"]}
+];
+const TAGN={metrology:"Metrology",robotics:"Robotics",design:"Design / CAD",automation:"Automation",validation:"Test & validation"};
+const KN={pro:"Professional",aca:"Academic / team",per:"Personal"};
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const gap=t=>`<span class="gap">To add: ${esc(t)}</span>`;
+function card(p){
+  const g=p.gaps||[];
+  const res=p.result?`<span class="result">${esc(p.result)}</span>`:"";
+  const resGap=g.filter(x=>/number|result|error|accuracy|found|time/i.test(x));
+  const other=g.filter(x=>!resGap.includes(x));
+  return `<article class="sheet" data-tags="${p.tags.join(" ")}">
+   <div class="sheet-top"><span class="kind ${p.k==="per"?"personal":""}">${KN[p.k]}</span><h3>${esc(p.title)}</h3>
+    <div class="meta"><span>${esc(p.org)}</span>${p.date?`<span class="mono">${esc(p.date)}</span>`:""}</div></div>
+   <dl class="sheet-body">
+    <dt>Problem</dt><dd>${esc(p.problem)}</dd>
+    <dt>My role</dt><dd>${esc(p.role)}<ul>${p.did.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></dd>
+    ${p.range?`<dt>Company range</dt><dd>${p.range.map(r=>`<b>${esc(r[0])}:</b> ${esc(r[1])}`).join("<br>")}</dd>`:""}
+    ${p.tools?`<dt>Tools</dt><dd>${esc(p.tools)}</dd>`:""}
+   </dl>
+   ${(p.imgs||[]).length?`<div class="shots">${p.imgs.map(i=>`<figure><img src="${i[0]}"${i[2]?` style="background:${i[2]}"`:""} alt="${esc(i[1])}" loading="lazy"><figcaption>${esc(i[1])}</figcaption></figure>`).join("")}</div>`:""}
+   <div class="tblock"><div><span>No.</span><b>${p.id}</b></div><div><span>Fits</span><b>${p.tags.map(t=>TAGN[t]).join(" · ")}</b></div><div><span>Type</span><b>${KN[p.k].split(" ")[0]}</b></div></div>
+  </article>`;
+}
+for(const k of ["pro","aca","per"]){document.querySelector(`[data-group="${k}"]`).innerHTML=P.filter(p=>p.k===k).map(card).join("")}
+function apply(f){
+  document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.f===f));
+  for(const k of ["pro","aca","per"]){
+    let n=0;document.querySelectorAll(`[data-group="${k}"] .sheet`).forEach(s=>{const on=f==="all"||s.dataset.tags.split(" ").includes(f);s.hidden=!on;if(on)n++});
+    document.querySelector(`[data-count="${k}"]`).textContent=n+(n===1?" project":" projects");
+    document.getElementById("g-"+k).hidden=n===0;
+  }
+  try{localStorage.setItem("pf-filter",f)}catch(e){}
+}
+document.getElementById("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)apply(b.dataset.f)});
+let f0="all";try{f0=localStorage.getItem("pf-filter")||"all"}catch(e){}
+apply(f0);
+</script>
+</body>
+</html>
