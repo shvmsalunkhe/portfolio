@@ -179,7 +179,7 @@ const P=[
  {id:"P-04",k:"aca",title:"Human-electric hybrid vehicle",org:"Team Achilles, SAE NIS Efficycle",date:"02/2021 – 11/2022",role:"Team Captain, 27 members",
   problem:"Design, build and test a human-electric hybrid vehicle for a national SAE competition.",
   did:["Led the team through design, manufacturing and testing","Validated the suspension with FEA under varying loads and refined the design from the results","Published the design report with SAE","Won All India Rank 1 and Best CAE Award (SAE NIS Efficycle 2021) and All India Rank 8 (2022)"],
-  tools:"Ansys Workbench (FEA)",result:"All India Rank 1 and Best CAE Award (2021); All India Rank 8 (2022)",imgs:[["images/achilles-vehicle.jpg","Team Achilles vehicle at SAE NIS Efficycle"]],tags:["design","validation","metrology"],
+  link:["Design report (PDF, 37 pages)","https://shvmsalunkhe.github.io/portfolio/docs/Achilles_Design_Report_2022.pdf"],tools:"Ansys Workbench (FEA)",result:"All India Rank 1 and Best CAE Award (2021); All India Rank 8 (2022)",imgs:[["images/achilles-vehicle.jpg","Team Achilles vehicle at SAE NIS Efficycle"]],tags:["design","validation","metrology"],
   gaps:["CAD tool used for the vehicle","FEA numbers: load case, safety factor or weight saved","Photo of the vehicle or the FEA plot"]},
  {id:"P-08",k:"aca",title:"Industry 4.0 lab: cobot sorting cell",org:"M.Eng. Mechatronics, Hochschule Nordhausen",date:"",role:"Lab project",
   problem:"Build an automated sorting cell and evaluate it for cycle time, sorting accuracy and traceability.",
@@ -220,6 +220,7 @@ function card(p){
     <dt>My role</dt><dd>${esc(p.role)}<ul>${p.did.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></dd>
     ${p.range?`<dt>Company range</dt><dd>${p.range.map(r=>`<b>${esc(r[0])}:</b> ${esc(r[1])}`).join("<br>")}</dd>`:""}
     ${p.tools?`<dt>Tools</dt><dd>${esc(p.tools)}</dd>`:""}
+    ${p.link?`<dt>Report</dt><dd><a href="${p.link[1]}" target="_blank" rel="noopener">${esc(p.link[0])}</a></dd>`:""}
    </dl>
    ${(p.imgs||[]).length?`<div class="shots">${p.imgs.map(i=>`<figure><img src="${i[0]}"${i[2]?` style="background:${i[2]}"`:""} alt="${esc(i[1])}" loading="lazy"><figcaption>${esc(i[1])}</figcaption></figure>`).join("")}</div>`:""}
    <div class="tblock"><div><span>No.</span><b>${p.id}</b></div><div><span>Fits</span><b>${p.tags.map(t=>TAGN[t]).join(" · ")}</b></div><div><span>Type</span><b>${KN[p.k].split(" ")[0]}</b></div></div>
